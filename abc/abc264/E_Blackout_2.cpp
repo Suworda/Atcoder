@@ -5,9 +5,9 @@ using namespace std;
 
 struct DSU{
     int n, cnt, activity_cnt=0;
-    vector<int> fa, sz, activity;
+    vector<int> fa, sz, active;
 
-    DSU(int _n): n(_n), cnt(n), fa(n+1), sz(n+1, 1), activity(n+1){
+    DSU(int _n): n(_n), cnt(n), fa(n+1), sz(n+1, 1), active(n+1){
         iota(fa.begin(), fa.end(), 0);
         sz[0] = 0;
     }
@@ -23,9 +23,9 @@ struct DSU{
 
         if(a == b) return false;
 
-        if(activity[b]) swap(a, b);
+        if(active[b]) swap(a, b);
 
-        if(activity[a] && !activity[b]) activity_cnt += size(b);
+        if(active[a] && !active[b]) activity_cnt += size(b);
 
         cnt--;
         sz[a] += sz[b];
@@ -53,7 +53,7 @@ signed main(){
     DSU dsu(n+m);
 
     for(int i=n+1; i<=n+m; i++){
-        dsu.activity[i] = 1;
+        dsu.active[i] = 1;
         dsu.sz[i] = 0;
     }
 
