@@ -17,7 +17,7 @@ signed main(){
 
     for(int i=1; i<=30; i++){
         for(int j=1; j<=n; j++){
-            up[j][i] = up[up[j][i-1]][i-1];
+            up[j][i] = up[ up[j][i-1] ][i-1];
         }
     }
 
